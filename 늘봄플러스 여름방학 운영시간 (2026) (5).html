@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>늘봄플러스 운영시간표</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'맑은 고딕',sans-serif;font-size:13px;color:#222;background:#f5f5f5;padding:16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;margin-bottom:10px}
+.top-bar{display:flex;align-items:center;padding:8px 16px;background:#FFFF00;border:1px solid #ccc;border-radius:6px 6px 0 0;gap:6px}
+.top-title{font-weight:700;font-size:15px;color:#333;flex:1;text-align:center;border:none;background:transparent;font-family:'맑은 고딕',sans-serif;outline:none;cursor:pointer}
+.top-title:focus{background:#fffde7;border-radius:3px;outline:1px solid #f9a825}
+.edit-hint{font-size:10px;color:#888;white-space:nowrap}
+.fx-bar{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#f9f9f9;border:1px solid #ddd;margin-bottom:6px}
+.fx-bar label{font-size:12px;color:#888;font-family:monospace}
+.fx-bar input{flex:1;border:none;background:transparent;font-family:monospace;font-size:13px;color:#222;outline:none}
+.toolbar{display:flex;gap:6px;align-items:center;padding:6px 0 8px;flex-wrap:wrap;row-gap:6px}
+.toolbar label{font-size:12px;color:#666}
+.toolbar input[type=date],.toolbar input[type=text]{font-size:12px;padding:4px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#222;font-family:'맑은 고딕',sans-serif}
+.toolbar input[type=text]{width:96px}
+.sep{color:#ccc;font-size:16px;padding:0 2px}
+.btn{font-size:12px;padding:4px 11px;border:1px solid #aaa;border-radius:4px;background:#f0f0f0;color:#333;cursor:pointer;font-family:'맑은 고딕',sans-serif;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.btn:hover{background:#e0e0e0}
+.btn.danger{border-color:#e57373;background:#ffebee;color:#c62828}
+.btn.danger:hover{background:#ffcdd2}
+.btn.success{border-color:#81c784;background:#e8f5e9;color:#2e7d32}
+.btn.success:hover{background:#c8e6c9}
+.btn.purple{border-color:#9575cd;background:#ede7f6;color:#4527a0}
+.btn.purple:hover{background:#d1c4e9}
+.btn.pdf{border-color:#1565c0;background:#e3f2fd;color:#1565c0;font-weight:700;padding:5px 16px;font-size:13px}
+.btn.pdf:hover{background:#bbdefb}
+.btn.save{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20;font-weight:700;padding:5px 16px;font-size:13px}
+.btn.save:hover{background:#c8e6c9}
+#infoCount{font-size:12px;color:#888}
+#saveIndicator{font-size:11px;margin-left:8px;transition:opacity .5s}
+#quickSaveBtn:hover{background:#1b5e20!important}
+.layout{display:flex;gap:12px;align-items:flex-start}
+.tbl-scroll{flex:1;overflow:auto;max-height:520px;border:1px solid #ccc}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #bbb;padding:4px 6px;text-align:center;font-size:12px;white-space:nowrap}
+thead th{background:#D9D9D9;font-weight:700;position:sticky;top:0;z-index:4;color:#333}
+thead th:first-child{left:0;z-index:5;position:sticky}
+thead th:nth-child(2){left:84px;z-index:5;position:sticky}
+.th-class{position:relative;min-width:84px;padding-right:18px}
+.th-class .del-col-btn{display:none;position:absolute;top:50%;right:3px;transform:translateY(-50%);background:#ffebee;border:none;color:#c62828;cursor:pointer;font-size:10px;border-radius:2px;padding:1px 4px;line-height:1.4}
+.th-class:hover .del-col-btn{display:inline-block}
+tbody td:first-child{position:sticky;left:0;z-index:2;background:#fff;font-weight:700;font-size:11px;min-width:84px}
+.edu-cell-wrap{display:flex;align-items:center;justify-content:center;gap:4px}
+.del-edu-btn{background:#ffebee;border:none;color:#c62828;cursor:pointer;font-size:9px;padding:1px 4px;border-radius:2px;font-family:'맑은 고딕',sans-serif;line-height:1.4;display:none}
+tfoot td{background:#FFFF00;font-weight:700;color:#333;position:sticky;bottom:0;z-index:3}
+tfoot td:first-child{position:sticky;left:0;z-index:4}
+.data-cell{cursor:pointer;min-width:84px;transition:background .1s}
+.data-cell:hover{background:#E3F2FD}
+.data-cell.selected{background:#BBDEFB;outline:2px solid #378ADD}
+.data-cell.editing{background:#FFFDE7;outline:2px solid #F9A825;padding:0}
+.data-cell.editing input{width:100%;height:100%;border:none;background:transparent;text-align:center;font-size:12px;padding:4px 6px;outline:none;font-family:'맑은 고딕',sans-serif;color:#222}
+.date-cell-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.del-row-btn{background:#ffebee;border:none;color:#c62828;cursor:pointer;font-size:10px;padding:1px 6px;border-radius:3px;font-family:'맑은 고딕',sans-serif;line-height:1.4}
+.del-row-btn:hover{background:#ffcdd2}
+.side{width:250px;flex-shrink:0;border:1px solid #ccc;border-radius:6px;overflow:hidden;background:#fff}
+.side-title{background:#FFE0B2;font-weight:700;font-size:12px;text-align:center;padding:8px;color:#633806;border-bottom:1px solid #ccc}
+.side table{width:100%}
+.side thead th{background:#D9D9D9;color:#333;position:static}
+.side-name{background:#DDEEFF;padding:0}
+.side-name input{width:100%;border:none;background:transparent;text-align:center;font-size:12px;padding:5px 4px;outline:none;font-family:'맑은 고딕',sans-serif;color:#0000CC;font-weight:700;cursor:pointer}
+.side-name input:focus{background:#FFFDE7;cursor:text;outline:1px solid #F9A825}
+.side-name input[readonly]:hover{background:#e8f4ff;outline:1px solid #378ADD}
+.name-active{background:#378ADD!important;color:#fff!important;border-radius:4px}
+.name-active input{color:#fff!important;background:transparent!important}
+.stamp-mode .data-cell:hover{background:#cce8ff;cursor:crosshair}
+.stamp-badge{display:inline-block;background:#378ADD;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:700}
+.side-count{background:#FFFF00;font-weight:700;color:#333}
+.side-money{background:#E8F5E9;color:#27500A;font-size:11px}
+.side-row-del{background:transparent;border:none;color:#e57373;cursor:pointer;font-size:11px;padding:0 2px;line-height:1}
+.side-row-del:hover{color:#c62828}
+.side-total td{background:#D9D9D9;font-weight:700;color:#333;font-size:12px}
+.rate-row{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #eee;font-size:12px;color:#555}
+.rate-row input{width:80px;font-size:12px;padding:3px 6px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#222;text-align:right;font-family:'맑은 고딕',sans-serif}
+.rate-toggle{margin-left:auto;font-size:11px;color:#c62828;cursor:pointer;border:none;background:none;font-family:'맑은 고딕',sans-serif;padding:0}
+.rate-toggle:hover{text-decoration:underline}
+.side-actions{display:flex;gap:4px;padding:5px 8px;border-bottom:1px solid #eee;flex-wrap:wrap}
+.note{font-size:11px;color:#888;padding:6px 0;line-height:1.7}
+.bottom-bar{display:flex;justify-content:flex-end;gap:8px;padding:8px 0 0;align-items:center}
+
+/* 색상 팔레트 */
+.color-palette{position:absolute;z-index:999;background:#fff;border:1px solid #ccc;border-radius:8px;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(8,22px);gap:4px;min-width:200px}
+.color-swatch{width:22px;height:22px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:transform .1s,border-color .1s}
+.color-swatch:hover{transform:scale(1.2);border-color:#333}
+.color-swatch.active{border-color:#000}
+.color-reset{grid-column:1/-1;font-size:11px;color:#888;text-align:center;cursor:pointer;padding:2px;border-top:1px solid #eee;margin-top:2px}
+.color-reset:hover{color:#c62828}
+.color-box{width:16px;height:16px;border-radius:3px;border:1.5px solid #bbb;cursor:pointer;flex-shrink:0;display:inline-block;transition:transform .1s}
+.color-box:hover{transform:scale(1.2);border-color:#555}
+
+@media print{
+  body{background:#fff;padding:0}
+  .card{border:none;padding:0;margin:0}
+  #saveBar,.toolbar,.fx-bar,.note,.bottom-bar,.del-col-btn,.del-row-btn,.del-edu-btn,.side-actions,.rate-toggle,.side-row-del,.edit-hint{display:none!important}
+  .layout{gap:8px}
+  .tbl-scroll{max-height:none;overflow:visible;border:none}
+  .side{width:200px}
+  thead th,tbody td:first-child,tfoot td:first-child{position:static}
+  .top-title{cursor:default}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar">
+    <span class="edit-hint">✎</span>
+    <input class="top-title" id="titleInp" value="늘봄플러스 여름방학 운영시간 (2026)" title="클릭하여 제목 수정">
+    <span class="edit-hint">클릭하여 수정</span>
+  </div>
+  <div id="saveBar" style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: rgb(232, 245, 233); border: 1px solid rgb(165, 214, 167); margin-bottom: 4px; border-radius: 4px; gap: 8px;">
+    <span id="saveStatus" style="font-size: 12px; color: rgb(27, 94, 32); font-weight: 600;">✅ 저장됨</span>
+    <div style="display:flex;gap:6px;align-items:center">
+      <span id="lastSaveTime" style="font-size:11px;color:#888">마지막 저장: 12:47:25</span>
+      <button id="quickSaveBtn" style="background:#2e7d32;color:#fff;border:none;border-radius:5px;padding:6px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'맑은 고딕',sans-serif">💾 저장하기</button>
+    </div>
+  </div>
+  <div class="fx-bar">
+    <label>fx</label>
+    <input id="fxInp" placeholder="셀 클릭 시 값 표시 / 수정 후 Enter">
+  </div>
+  <div class="toolbar">
+    <label>날짜 추가:</label>
+    <input type="date" id="addDateInp" value="2026-08-19">
+    <button class="btn" id="addDateBtn">＋ 날짜 추가</button>
+    <span class="sep">|</span>
+    <label>날짜 삭제:</label>
+    <input type="date" id="delDateInp" list="delDateList">
+    <datalist id="delDateList"><option value="2026-07-27" label="7월 27일(월)"></option><option value="2026-07-28" label="7월 28일(화)"></option><option value="2026-07-29" label="7월 29일(수)"></option><option value="2026-07-30" label="7월 30일(목)"></option><option value="2026-07-31" label="7월 31일(금)"></option><option value="2026-08-03" label="8월 3일(월)"></option><option value="2026-08-04" label="8월 4일(화)"></option><option value="2026-08-05" label="8월 5일(수)"></option><option value="2026-08-06" label="8월 6일(목)"></option><option value="2026-08-07" label="8월 7일(금)"></option><option value="2026-08-10" label="8월 10일(월)"></option><option value="2026-08-11" label="8월 11일(화)"></option><option value="2026-08-12" label="8월 12일(수)"></option><option value="2026-08-13" label="8월 13일(목)"></option><option value="2026-08-14" label="8월 14일(금)"></option><option value="2026-08-18" label="8월 18일(화)"></option></datalist>
+    <button class="btn danger" id="delDateBtn">－ 날짜 삭제</button>
+    <span class="sep">|</span>
+    <label>교시 추가:</label>
+    <input type="text" id="addEduInp" placeholder="예: 5교시" maxlength="10" style="width:80px">
+    <button class="btn purple" id="addEduBtn">＋ 교시 추가</button>
+    <span class="sep">|</span>
+    <label>반 추가:</label>
+    <input type="text" id="addColInp" placeholder="반 이름" maxlength="12">
+    <button class="btn success" id="addColBtn">＋ 반 추가</button>
+    <span id="infoCount">총 16일 / 4교시 / 10반</span>
+    <span id="saveIndicator" style="color: rgb(21, 101, 192); opacity: 0;">💾 저장 완료! 다운로드된 파일을 전달하세요</span>
+  </div>
+
+  <div class="layout">
+    <div class="tbl-scroll">
+      <table>
+        <thead id="mainHead"><tr><th>날짜</th><th>교시</th><th class="th-class">맞춤형1반<button class="del-col-btn">✕</button></th><th class="th-class">맞춤형2반<button class="del-col-btn">✕</button></th><th class="th-class">맞춤형3반<button class="del-col-btn">✕</button></th><th class="th-class">맞춤형4반<button class="del-col-btn">✕</button></th><th class="th-class">맞춤형5반<button class="del-col-btn">✕</button></th><th class="th-class">맞춤형6반<button class="del-col-btn">✕</button></th><th class="th-class">맞춤형7반<button class="del-col-btn">✕</button></th><th class="th-class">이름<button class="del-col-btn">✕</button></th><th class="th-class">총시수<button class="del-col-btn">✕</button></th><th class="th-class">금액(원)<button class="del-col-btn">✕</button></th></tr></thead>
+        <tbody id="mainBody"><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">7월 27일(월)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">김민경</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">김민경</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">7월 28일(화)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">7월 29일(수)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">7월 30일(목)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">7월 31일(금)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell">88시간</td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell">박주리</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(0, 105, 92); font-weight: 700;">신명화</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 3일(월)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">손현정</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 4일(화)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 5일(수)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 6일(목)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 7일(금)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell">오채영</td><td class="data-cell">박주영</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 10일(월)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 11일(화)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell" style="color: rgb(56, 142, 60); font-weight: 700;">안혜진</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(255, 143, 0); font-weight: 700;">홍성연</td><td class="data-cell"></td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 12일(수)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(25, 118, 210); font-weight: 700;">손하은</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(120, 144, 156); font-weight: 700;">임영지</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell"></td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(120, 144, 156); font-weight: 700;">임영지</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 13일(목)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(120, 144, 156); font-weight: 700;">임영지</td><td class="data-cell">오채영</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(120, 144, 156); font-weight: 700;">임영지</td><td class="data-cell">오채영</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 14일(금)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(120, 144, 156); font-weight: 700;">임영지</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell">오채영</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell" style="color: rgb(120, 144, 156); font-weight: 700;">임영지</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell" style="color: rgb(69, 39, 160); font-weight: 700;">조은실</td><td class="data-cell">오채영</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td rowspan="4" style="background: rgb(255, 255, 255); font-weight: 700; font-size: 11px; min-width: 84px; position: sticky; left: 0px; z-index: 2;"><div class="date-cell-wrap"><div style="font-weight: 700; font-size: 11px;">8월 18일(화)</div><button class="del-row-btn">삭제</button></div></td><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>1교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>2교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell" style="color: rgb(198, 40, 40); font-weight: 700;">서혜리</td><td class="data-cell" style="color: rgb(239, 154, 154); font-weight: 700;">강예은</td><td class="data-cell" style="color: rgb(156, 39, 176); font-weight: 700;">황지영</td><td class="data-cell" style="color: rgb(66, 165, 245); font-weight: 700;">김서향</td><td class="data-cell" style="color: rgb(0, 137, 123); font-weight: 700;">박주연</td><td class="data-cell" style="color: rgb(249, 168, 37); font-weight: 700;">강해라</td><td class="data-cell" style="color: rgb(255, 109, 0); font-weight: 700;">박소현</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>3교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell">박주리</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr><tr><td style="background: rgb(255, 255, 255); font-weight: 700; color: rgb(51, 51, 51); min-width: 52px; position: sticky; left: 84px; z-index: 2;"><div class="edu-cell-wrap"><span>4교시</span><button class="del-edu-btn" style="display: none;">✕</button></div></td><td class="data-cell">박원희</td><td class="data-cell">박주리</td><td class="data-cell">이슬기</td><td class="data-cell">고재신</td><td class="data-cell" style="color: rgb(78, 52, 46); font-weight: 700;">김상아</td><td class="data-cell">김민경</td><td class="data-cell">조은정</td><td class="data-cell"></td><td class="data-cell"></td><td class="data-cell"></td></tr></tbody>
+        <tfoot id="mainFoot"><tr><td colspan="2">합계</td><td>64</td><td>63</td><td>63</td><td>64</td><td>64</td><td>64</td><td>64</td><td>1</td><td>0</td><td>0</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="side">
+      <div class="side-title">이름별 시수 · 금액 집계</div>
+      <div id="sideHint" style="font-size: 10px; color: rgb(136, 136, 136); text-align: center; padding: 3px 6px; background: rgb(255, 253, 231); border-bottom: 1px solid rgb(238, 238, 238);">이름 클릭 → 도장 모드 | 표 셀 클릭 → 입력 | 더블클릭 → 이름 수정</div>
+      <div class="rate-row" id="rateRow">
+        <span>시간당 단가:</span>
+        <input type="number" id="rateInp" value="40000" step="1000">
+        <span>원</span>
+        <button class="rate-toggle" id="rateToggle">✕ 단가/금액 삭제</button>
+      </div>
+      <div class="side-actions">
+        <button class="btn success" id="addNameBtn" style="font-size:11px;padding:3px 8px">＋ 이름 추가</button>
+        <span id="nameCount" style="font-size:11px;color:#888;align-self:center">25명</span>
+      </div>
+      <table>
+        <thead id="sideHead"><tr><th>이름</th><th>시수</th><th>금액</th><th style="width: 20px;"></th></tr></thead>
+        <tbody id="sideBody"><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(198, 40, 40); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(198, 40, 40);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(239, 154, 154); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(239, 154, 154);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(156, 39, 176); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(156, 39, 176);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(66, 165, 245); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(66, 165, 245);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 137, 123); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(0, 137, 123);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(249, 168, 37); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(249, 168, 37);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(255, 109, 0); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(255, 109, 0);"></span></td><td class="side-count">32</td><td class="side-money">1,280,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(56, 142, 60); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(56, 142, 60);"></span></td><td class="side-count">13</td><td class="side-money">520,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(120, 144, 156); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(120, 144, 156);"></span></td><td class="side-count">6</td><td class="side-money">240,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(25, 118, 210); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(25, 118, 210);"></span></td><td class="side-count">13</td><td class="side-money">520,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(78, 52, 46); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(78, 52, 46);"></span></td><td class="side-count">12</td><td class="side-money">480,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 105, 92); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(0, 105, 92);"></span></td><td class="side-count">10</td><td class="side-money">400,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">11</td><td class="side-money">440,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(255, 143, 0); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(255, 143, 0);"></span></td><td class="side-count">11</td><td class="side-money">440,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(69, 39, 160); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(69, 39, 160);"></span></td><td class="side-count">10</td><td class="side-money">400,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">12</td><td class="side-money">480,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">14</td><td class="side-money">560,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(69, 39, 160); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(69, 39, 160);"></span></td><td class="side-count">10</td><td class="side-money">400,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">12</td><td class="side-money">480,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(120, 144, 156); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(120, 144, 156);"></span></td><td class="side-count">6</td><td class="side-money">240,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">12</td><td class="side-money">480,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">20</td><td class="side-money">800,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">14</td><td class="side-money">560,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">30</td><td class="side-money">1,200,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr><tr><td class="side-name" style="display: flex; align-items: center; gap: 4px; padding: 2px 4px;"><input title="더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력" readonly="" style="color: rgb(0, 0, 204); font-weight: 700; cursor: pointer;"><span class="color-box" title="글자 색 변경" style="background: rgb(224, 224, 224);"></span></td><td class="side-count">22</td><td class="side-money">880,000원</td><td style="padding: 0px 2px;"><button class="side-row-del">✕</button></td></tr></tbody>
+        <tfoot id="sideFoot"><tr class="side-total"><td>합계</td><td id="totalCount">462</td><td id="totalMoney">18,480,000원</td><td></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="note">
+    ※ 제목 클릭 → 직접 수정 &nbsp;|&nbsp; 셀 더블클릭 → 이름 입력 &nbsp;|&nbsp; 셀 클릭 → fx 바 수정 후 Enter<br>
+    ※ 교시 셀 마우스 오버 → 삭제 버튼 &nbsp;|&nbsp; 반 헤더 마우스 오버 → 삭제 버튼 &nbsp;|&nbsp; 이름 행 우측 ✕ → 삭제<br>
+    ※ <b>💾 파일로 저장</b> 버튼 클릭 → 데이터가 내장된 HTML 파일 다운로드 → 다른 사람에게 전달해도 데이터 유지
+  </div>
+  <div class="bottom-bar">
+    <button class="btn danger" id="resetBtn">🗑 초기화</button>
+    <button class="btn save" id="saveBtn">💾 파일로 저장</button>
+    <button class="btn pdf" id="pdfBtn">🖨 PDF 저장</button>
+    <button class="btn" id="xlsxBtn" style="border-color:#1d6f42;background:#e8f5e9;color:#1d6f42;font-weight:700;padding:5px 16px;font-size:13px">📊 엑셀 저장</button>
+    <button class="btn" id="backupBtn" style="border-color:#6d4c41;background:#efebe9;color:#4e342e;font-weight:700;padding:5px 16px;font-size:13px">📦 백업</button>
+    <label class="btn" for="restoreInput" style="border-color:#6d4c41;background:#efebe9;color:#4e342e;font-weight:700;padding:5px 16px;font-size:13px;cursor:pointer">📂 백업 불러오기</label>
+    <input type="file" id="restoreInput" accept=".json" style="display:none">
+    <label class="btn" for="xlsxImportInput" style="border-color:#1d6f42;background:#e8f5e9;color:#1d6f42;font-weight:700;padding:5px 16px;font-size:13px;cursor:pointer">📥 엑셀 불러오기</label>
+    <input type="file" id="xlsxImportInput" accept=".xlsx,.xls" style="display:none">
+  </div>
+</div>
+
+<!-- 저장 데이터: 이 태그 안의 JSON이 파일과 함께 전달됩니다 -->
+<script type="application/json" id="savedData">{"title":"늘봄플러스 여름방학 운영시간 (2026)","dates":["2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-18"],"eduList":["1교시","2교시","3교시","4교시"],"classes":["맞춤형1반","맞춤형2반","맞춤형3반","맞춤형4반","맞춤형5반","맞춤형6반","맞춤형7반","이름","총시수","금액(원)"],"names":["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","안혜진","임영지","손하은","김상아","신명화","손현정","홍성연","조은실","이슬기","오채영","조은실","박원희","임영지","박주리","박주영","김민경","조은정","고재신"],"nameColors":{"서혜리":"#C62828","강예은":"#EF9A9A","황지영":"#9C27B0","김서향":"#42A5F5","박주연":"#00897B","강해라":"#F9A825","박소현":"#FF6D00","안혜진":"#388E3C","임영지":"#78909C","손하은":"#1976D2","김상아":"#4E342E","신명화":"#00695C","홍성연":"#FF8F00","조은실":"#4527A0"},"rate":40000,"showMoney":true,"data":{"2026-07-27":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["손현정","박주리","김상아","손하은","신명화","박주영","김민경","","",""],["손현정","박주리","김상아","손하은","신명화","박주영","김민경","","",""]],"2026-07-28":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["손현정","박주리","김상아","손하은","신명화","박주영","조은정","","",""],["손현정","박주리","김상아","손하은","신명화","박주영","조은정","","",""]],"2026-07-29":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["손현정","박주리","김상아","손하은","신명화","박주영","조은정","","",""],["손현정","박주리","김상아","손하은","신명화","박주영","조은정","","",""]],"2026-07-30":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["손현정","박주리","손하은","고재신","신명화","박주영","조은정","","",""],["손현정","박주리","손하은","고재신","신명화","박주영","조은정","","",""]],"2026-07-31":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","88시간","",""],["손현정","박주리","손하은","고재신","신명화","박주영","조은정","","",""],["손현정","박주리","손하은","고재신","신명화","박주영","조은정","","",""]],"2026-08-03":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["손현정","손하은","이슬기","고재신","오채영","박주영","조은정","","",""],["홍성연","손하은","이슬기","고재신","오채영","박주영","조은정","","",""]],"2026-08-04":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["홍성연","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""],["홍성연","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""]],"2026-08-05":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["조은실","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""],["조은실","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""]],"2026-08-06":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["홍성연","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""],["홍성연","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""]],"2026-08-07":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["홍성연","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""],["홍성연","안혜진","이슬기","고재신","오채영","박주영","조은정","","",""]],"2026-08-10":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["박원희","홍성연","안혜진","고재신","안혜진","김민경","조은정","","",""],["박원희","홍성연","안혜진","고재신","안혜진","김민경","조은정","","",""]],"2026-08-11":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["박원희","홍성연","안혜진","고재신","조은실","김민경","조은정","","",""],["박원희","홍성연","","고재신","조은실","김민경","조은정","","",""]],"2026-08-12":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["박원희","손하은","조은실","고재신","임영지","김민경","조은정","","",""],["박원희","","조은실","고재신","임영지","김민경","조은정","","",""]],"2026-08-13":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["박원희","조은실","김상아","임영지","오채영","김민경","조은정","","",""],["박원희","조은실","김상아","임영지","오채영","김민경","조은정","","",""]],"2026-08-14":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["박원희","임영지","김상아","조은실","오채영","김민경","조은정","","",""],["박원희","임영지","김상아","조은실","오채영","김민경","조은정","","",""]],"2026-08-18":[["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["서혜리","강예은","황지영","김서향","박주연","강해라","박소현","","",""],["박원희","박주리","이슬기","고재신","김상아","김민경","조은정","","",""],["박원희","박주리","이슬기","고재신","김상아","김민경","조은정","","",""]]}}</script>
+
+<script>
+const HOLIDAYS=['2026-08-17'];
+const DAYS=['일','월','화','수','목','금','토'];
+
+function isWeekend(iso){const d=new Date(iso+'T00:00:00').getDay();return d===0||d===6;}
+function isHoliday(iso){return HOLIDAYS.includes(iso);}
+function fmtDate(iso){
+  const d=new Date(iso+'T00:00:00');
+  return `${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]})`;
+}
+function makeDateRange(from,to){
+  const list=[];
+  let d=new Date(from+'T00:00:00');
+  const end=new Date(to+'T00:00:00');
+  while(d<=end){
+    const iso=d.toISOString().slice(0,10);
+    if(!isWeekend(iso)&&!isHoliday(iso))list.push(iso);
+    d.setDate(d.getDate()+1);
+  }
+  return list;
+}
+
+let dates=makeDateRange('2026-07-27','2026-08-18');
+let eduList=['1교시','2교시','3교시','4교시'];
+let classes=['맞춤형1반','맞춤형2반','맞춤형3반','맞춤형4반','맞춤형5반'];
+let names=Array.from({length:14},(_,i)=>`이름${i+1}`);
+let nameColors={}; // {이름: 색상코드}
+let rate=40000;
+let showMoney=true;
+
+const data={};
+function initDateData(iso){
+  data[iso]=Array.from({length:eduList.length},()=>classes.map(()=>''));
+}
+dates.forEach(d=>initDateData(d));
+
+function getValue(date,ei,ci){
+  return(data[date]&&data[date][ei]&&data[date][ei][ci]!==undefined)?data[date][ei][ci]:'';
+}
+function setValue(date,ei,ci,val){
+  if(data[date]&&data[date][ei]!==undefined)data[date][ei][ci]=val;
+}
+
+function showIndicator(msg,color){
+  const el=document.getElementById('saveIndicator');
+  el.textContent=msg; el.style.color=color||'#2e7d32'; el.style.opacity='1';
+  clearTimeout(el._t); el._t=setTimeout(()=>{el.style.opacity='0';},3000);
+}
+
+function recalcAll(){
+  const footTds=document.querySelectorAll('#mainFoot td');
+  classes.forEach((cls,ci)=>{
+    let tot=0;
+    dates.forEach(d=>{for(let e=0;e<eduList.length;e++){if(getValue(d,e,ci).trim())tot++;}});
+    if(footTds[ci+1])footTds[ci+1].textContent=tot;
+  });
+  let totalC=0,totalM=0;
+  names.forEach((name,ni)=>{
+    let cnt=0;
+    if(name.trim()){
+      dates.forEach(d=>{
+        for(let e=0;e<eduList.length;e++){
+          for(let c=0;c<classes.length;c++){
+            if(getValue(d,e,c).trim()===name.trim())cnt++;
+          }
+        }
+      });
+    }
+    const money=cnt*rate;
+    totalC+=cnt; totalM+=money;
+    const row=document.querySelectorAll('#sideBody tr')[ni];
+    if(!row)return;
+    row.querySelector('.side-count').textContent=cnt;
+    const mtd=row.querySelector('.side-money');
+    if(mtd)mtd.textContent=money.toLocaleString()+'원';
+  });
+  document.getElementById('totalCount').textContent=totalC;
+  const tme=document.getElementById('totalMoney');
+  if(tme)tme.textContent=totalM.toLocaleString()+'원';
+  document.getElementById('infoCount').textContent=`총 ${dates.length}일 / ${eduList.length}교시 / ${classes.length}반`;
+  document.getElementById('nameCount').textContent=`${names.length}명`;
+  updateDelList();
+  markUnsaved();
+}
+
+function updateDelList(){
+  const dl=document.getElementById('delDateList');
+  dl.innerHTML='';
+  dates.forEach(iso=>{const o=document.createElement('option');o.value=iso;o.label=fmtDate(iso);dl.appendChild(o);});
+}
+
+function setFx(val){document.getElementById('fxInp').value=val||'';}
+function clearSelected(){
+  document.getElementById('fxInp').onkeydown=null;
+  document.querySelectorAll('.data-cell.selected').forEach(el=>el.classList.remove('selected'));
+  _selectedMeta=null;
+}
+
+
+
+// ── 도장 모드 ──
+let _stampName=null;   // 현재 선택된 이름
+let _stampEl=null;     // 선택된 이름 td 요소
+let _stampInp=null;    // 선택된 이름 input 요소
+
+function setStampMode(name, ni, inp, td){
+  // 기존 선택 해제
+  if(_stampEl) _stampEl.classList.remove('name-active');
+  if(_stampInp) { _stampInp.style.color=nameColors[_stampInp._name]||'#0000CC'; }
+  document.getElementById('mainTable')?.classList.remove('stamp-mode');
+
+  _stampName=name;
+  _stampEl=td||null;
+  _stampInp=inp||null;
+
+  if(name){
+    if(_stampEl) _stampEl.classList.add('name-active');
+    document.getElementById('mainTable')?.classList.add('stamp-mode');
+    const hint=document.getElementById('sideHint');
+    if(hint){hint.style.background='#cce8ff';hint.style.color='#1565c0';
+      hint.innerHTML='<b>✏️ "'+name+'" 선택됨</b> — 표의 셀을 클릭해 입력 | 다시 클릭하면 해제';}
+    showIndicator('✏️ "'+name+'" 도장 모드 — 셀 클릭하면 입력','#1565c0');
+  } else {
+    const hint=document.getElementById('sideHint');
+    if(hint){hint.style.background='#fffde7';hint.style.color='#888';
+      hint.textContent='이름 클릭 → 도장 모드 | 표 셀 클릭 → 입력 | 더블클릭 → 이름 수정';}
+    showIndicator('도장 모드 해제','#888');
+  }
+}
+
+// ESC로 도장 모드 해제
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&_stampName){setStampMode(null);return;}
+});
+
+// ── 색상 팔레트 ──
+const PALETTE=['#C62828','#E53935','#F44336','#EF9A9A','#AD1457','#E91E63','#F48FB1','#880E4F','#6A1B9A','#9C27B0','#CE93D8','#4527A0','#1565C0','#1976D2','#42A5F5','#0288D1','#00695C','#00897B','#4DB6AC','#2E7D32','#388E3C','#66BB6A','#F9A825','#F57F17','#E65100','#FF6D00','#FF8F00','#4E342E','#37474F','#546E7A','#78909C','#000000'];
+
+let _paletteTarget=null; // {ni} 현재 팔레트가 열린 이름 인덱스
+let _paletteEl=null;
+
+function closePalette(){
+  if(_paletteEl){_paletteEl.remove();_paletteEl=null;_paletteTarget=null;}
+}
+
+function openPalette(boxEl,ni){
+  closePalette();
+  _paletteTarget=ni;
+  const pal=document.createElement('div');
+  pal.className='color-palette';
+  _paletteEl=pal;
+
+  PALETTE.forEach(color=>{
+    const sw=document.createElement('div');
+    sw.className='color-swatch';
+    sw.style.background=color;
+    if(nameColors[names[ni]]===color) sw.classList.add('active');
+    sw.title=color;
+    sw.onclick=(e)=>{
+      e.stopPropagation();
+      nameColors[names[ni]]=color;
+      buildSide(); buildTable();
+      closePalette();
+    };
+    pal.appendChild(sw);
+  });
+
+  // 색상 초기화
+  const reset=document.createElement('div');
+  reset.className='color-reset';
+  reset.textContent='✕ 색상 제거';
+  reset.onclick=(e)=>{e.stopPropagation();delete nameColors[names[ni]];buildSide();buildTable();closePalette();};
+  pal.appendChild(reset);
+
+  // 위치 계산
+  const rect=boxEl.getBoundingClientRect();
+  pal.style.position='fixed';
+  pal.style.top=(rect.bottom+4)+'px';
+  pal.style.left=Math.min(rect.left, window.innerWidth-220)+'px';
+  document.body.appendChild(pal);
+
+  // 외부 클릭 시 닫기
+  setTimeout(()=>document.addEventListener('click',closePalette,{once:true}),0);
+}
+
+let _clipboard=''; // 셀 복사 버퍼
+let _selectedMeta=null; // {td,date,ei,ci}
+
+function selectTd(td,date,ei,ci){
+  // 도장 모드: 클릭 시 이름 입력
+  if(_stampName){
+    setValue(date,ei,ci,_stampName);
+    renderCellNormal(td,date,ei,ci);
+    recalcAll();
+    // 시각적 피드백
+    td.style.outline='3px solid #378ADD';
+    setTimeout(()=>{td.style.outline='';},400);
+    return;
+  }
+  clearSelected(); td.classList.add('selected'); setFx(getValue(date,ei,ci));
+  _selectedMeta={td,date,ei,ci};
+  document.getElementById('fxInp').onkeydown=function(e){
+    if(e.key==='Enter'){setValue(date,ei,ci,this.value.trim());renderCellNormal(td,date,ei,ci);recalcAll();}
+  };
+}
+
+// 키보드 복사/붙여넣기 (Ctrl+C / Ctrl+V)
+document.addEventListener('keydown',function(e){
+  if(!_selectedMeta)return;
+  const {td,date,ei,ci}=_selectedMeta;
+  // Ctrl+C 또는 Cmd+C
+  if((e.ctrlKey||e.metaKey)&&e.key==='c'){
+    _clipboard=getValue(date,ei,ci);
+    // 시스템 클립보드에도 복사
+    try{navigator.clipboard.writeText(_clipboard);}catch(_){}
+    showIndicator(`📋 "${_clipboard}" 복사됨`,'#555');
+    e.preventDefault();
+  }
+  // Ctrl+V 또는 Cmd+V
+  if((e.ctrlKey||e.metaKey)&&e.key==='v'){
+    // 시스템 클립보드 우선
+    try{
+      navigator.clipboard.readText().then(text=>{
+        const v=text.trim();
+        setValue(date,ei,ci,v);
+        renderCellNormal(td,date,ei,ci);
+        recalcAll();
+        showIndicator(`📋 "${v}" 붙여넣기됨`,'#555');
+      }).catch(()=>{
+        setValue(date,ei,ci,_clipboard);
+        renderCellNormal(td,date,ei,ci);
+        recalcAll();
+        showIndicator(`📋 "${_clipboard}" 붙여넣기됨`,'#555');
+      });
+    }catch(_){
+      setValue(date,ei,ci,_clipboard);
+      renderCellNormal(td,date,ei,ci);
+      recalcAll();
+    }
+    e.preventDefault();
+  }
+  // Delete / Backspace로 셀 내용 지우기
+  if((e.key==='Delete'||e.key==='Backspace')&&document.activeElement!==document.getElementById('fxInp')){
+    setValue(date,ei,ci,'');
+    renderCellNormal(td,date,ei,ci);
+    recalcAll();
+    setFx('');
+    e.preventDefault();
+  }
+});
+function renderCellNormal(td,date,ei,ci){
+  td.className='data-cell';
+  const v=getValue(date,ei,ci);
+  td.textContent=v;
+  td.style.color=(v&&nameColors[v])?nameColors[v]:'';
+  td.style.fontWeight=(v&&nameColors[v])?'700':'';
+  td._date=date; td._ei=ei; td._ci=ci;
+  td.onclick=()=>selectTd(td,date,ei,ci);
+  td.ondblclick=()=>startEdit(td,date,ei,ci);
+}
+function startEdit(td,date,ei,ci){
+  clearSelected(); td.className='data-cell editing'; td.innerHTML='';
+  const inp=document.createElement('input');
+  inp.value=getValue(date,ei,ci); inp.placeholder='이름 입력';
+  td.appendChild(inp); inp.focus(); inp.select(); setFx(inp.value);
+  inp.addEventListener('input',()=>setFx(inp.value));
+  function commit(){setValue(date,ei,ci,inp.value.trim());renderCellNormal(td,date,ei,ci);recalcAll();}
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();commit();}
+    if(e.key==='Escape'){renderCellNormal(td,date,ei,ci);}
+  });
+  inp.addEventListener('blur',commit);
+}
+
+function buildHead(){
+  const thead=document.getElementById('mainHead'); thead.innerHTML='';
+  const tr=document.createElement('tr');
+  ['날짜','교시'].forEach(h=>{const th=document.createElement('th');th.textContent=h;tr.appendChild(th);});
+  classes.forEach((cls,ci)=>{
+    const th=document.createElement('th'); th.className='th-class'; th.textContent=cls;
+    const db=document.createElement('button'); db.className='del-col-btn'; db.textContent='✕'; db.onclick=()=>deleteClass(ci);
+    th.appendChild(db); tr.appendChild(th);
+  });
+  thead.appendChild(tr);
+}
+function buildFoot(){
+  const tfoot=document.getElementById('mainFoot'); tfoot.innerHTML='';
+  const tr=document.createElement('tr');
+  const td0=document.createElement('td'); td0.colSpan=2; td0.textContent='합계'; tr.appendChild(td0);
+  classes.forEach(()=>{const td=document.createElement('td');td.textContent='0';tr.appendChild(td);});
+  tfoot.appendChild(tr);
+}
+function buildTable(){
+  buildHead(); buildFoot();
+  const tbody=document.getElementById('mainBody'); tbody.innerHTML='';
+  dates.forEach(date=>{
+    eduList.forEach((edu,ei)=>{
+      const tr=document.createElement('tr');
+      if(ei===0){
+        const dtd=document.createElement('td');
+        dtd.rowSpan=eduList.length;
+        dtd.style.cssText='background:#fff;font-weight:700;font-size:11px;min-width:84px;position:sticky;left:0;z-index:2';
+        const wrap=document.createElement('div'); wrap.className='date-cell-wrap';
+        const txt=document.createElement('div'); txt.textContent=fmtDate(date); txt.style.fontWeight='700'; txt.style.fontSize='11px';
+        const db=document.createElement('button'); db.className='del-row-btn'; db.textContent='삭제'; db.onclick=()=>deleteDate(date);
+        wrap.appendChild(txt); wrap.appendChild(db); dtd.appendChild(wrap); tr.appendChild(dtd);
+      }
+      const etd=document.createElement('td');
+      etd.style.cssText='background:#fff;font-weight:700;color:#333;min-width:52px;position:sticky;left:84px;z-index:2';
+      const ew=document.createElement('div'); ew.className='edu-cell-wrap';
+      const et=document.createElement('span'); et.textContent=edu;
+      const eb=document.createElement('button'); eb.className='del-edu-btn'; eb.textContent='✕'; eb.style.display='none';
+      eb.onclick=()=>deleteEdu(ei);
+      etd.addEventListener('mouseenter',()=>{if(eduList.length>1)eb.style.display='inline-block';});
+      etd.addEventListener('mouseleave',()=>{eb.style.display='none';});
+      ew.appendChild(et); ew.appendChild(eb); etd.appendChild(ew); tr.appendChild(etd);
+      for(let ci=0;ci<classes.length;ci++){
+        const td=document.createElement('td'); renderCellNormal(td,date,ei,ci); tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+  });
+  recalcAll();
+}
+
+function buildSide(){
+  const thead=document.getElementById('sideHead'); thead.innerHTML='';
+  const hr=document.createElement('tr');
+  ['이름','시수',...(showMoney?['금액']:[]),''].forEach(h=>{
+    const th=document.createElement('th'); th.textContent=h; if(h==='')th.style.width='20px'; hr.appendChild(th);
+  });
+  thead.appendChild(hr);
+  const tbody=document.getElementById('sideBody'); tbody.innerHTML='';
+  names.forEach((name,ni)=>{
+    const tr=document.createElement('tr');
+    const td0=document.createElement('td'); td0.className='side-name';
+    const inp=document.createElement('input'); inp.value=name; inp.title='더블클릭: 이름 수정 | 한번 클릭: 선택된 셀에 입력';
+    inp._name=name;
+    inp.style.color=nameColors[name]||'#0000CC';
+    inp.style.fontWeight='700';
+    inp.style.cursor='pointer';
+    inp.readOnly=true; // 기본은 읽기전용(클릭용)
+    inp.addEventListener('click',()=>{
+      // 이미 같은 이름이 선택돼 있으면 도장 모드 해제
+      if(_stampName===name){
+        setStampMode(null);
+      } else {
+        setStampMode(name,ni,inp,td0);
+      }
+    });
+    inp.addEventListener('dblclick',()=>{
+      // 더블클릭 시 편집 모드
+      inp.readOnly=false; inp.style.cursor='text'; inp.focus(); inp.select();
+    });
+    inp.addEventListener('input',()=>{
+      const oldName=names[ni];
+      names[ni]=inp.value;
+      if(nameColors[oldName]&&oldName!==inp.value){nameColors[inp.value]=nameColors[oldName];delete nameColors[oldName];}
+      inp.style.color=nameColors[inp.value]||'#0000CC';
+      recalcAll();
+    });
+    inp.addEventListener('change',()=>{names[ni]=inp.value.trim();inp.value=names[ni];inp.readOnly=true;inp.style.cursor='pointer';recalcAll();});
+    inp.addEventListener('blur',()=>{inp.readOnly=true;inp.style.cursor='pointer';});
+    td0.appendChild(inp);
+    // 색상 박스 버튼
+    const colorBox=document.createElement('span');
+    colorBox.className='color-box';
+    colorBox.title='글자 색 변경';
+    colorBox.style.background=nameColors[name]||'#e0e0e0';
+    colorBox.addEventListener('click',(e)=>{e.stopPropagation();openPalette(colorBox,ni);});
+    td0.style.display='flex'; td0.style.alignItems='center'; td0.style.gap='4px'; td0.style.padding='2px 4px';
+    td0.appendChild(colorBox); tr.appendChild(td0);
+    const td1=document.createElement('td'); td1.className='side-count'; td1.textContent='0'; tr.appendChild(td1);
+    if(showMoney){const td2=document.createElement('td');td2.className='side-money';td2.textContent='0원';tr.appendChild(td2);}
+    const tdx=document.createElement('td'); tdx.style.padding='0 2px';
+    const xb=document.createElement('button'); xb.className='side-row-del'; xb.textContent='✕';
+    xb.onclick=()=>{if(names.length<=1){alert('최소 1명은 있어야 합니다.');return;}names.splice(ni,1);buildSide();recalcAll();};
+    tdx.appendChild(xb); tr.appendChild(tdx); tbody.appendChild(tr);
+  });
+  const tfoot=document.getElementById('sideFoot'); tfoot.innerHTML='';
+  const fr=document.createElement('tr'); fr.className='side-total';
+  const f0=document.createElement('td'); f0.textContent='합계'; fr.appendChild(f0);
+  const f1=document.createElement('td'); f1.id='totalCount'; f1.textContent='0'; fr.appendChild(f1);
+  if(showMoney){const f2=document.createElement('td');f2.id='totalMoney';f2.textContent='0원';fr.appendChild(f2);}
+  const fe=document.createElement('td'); fr.appendChild(fe);
+  tfoot.appendChild(fr);
+}
+
+function deleteDate(iso){
+  if(!confirm(`${fmtDate(iso)} 을 삭제하시겠습니까?`))return;
+  dates=dates.filter(d=>d!==iso); delete data[iso]; clearSelected(); buildTable();
+}
+function deleteEdu(ei){
+  if(eduList.length<=1){alert('최소 1개 교시는 있어야 합니다.');return;}
+  if(!confirm(`"${eduList[ei]}"를 삭제하시겠습니까?`))return;
+  eduList.splice(ei,1); dates.forEach(d=>{if(data[d])data[d].splice(ei,1);}); clearSelected(); buildTable();
+}
+function deleteClass(ci){
+  if(classes.length<=1){alert('최소 1개 반은 있어야 합니다.');return;}
+  if(!confirm(`"${classes[ci]}" 반을 삭제하시겠습니까?`))return;
+  classes.splice(ci,1);
+  dates.forEach(d=>{for(let e=0;e<eduList.length;e++){if(data[d]&&data[d][e])data[d][e].splice(ci,1);}});
+  clearSelected(); buildTable();
+}
+
+// ── 파일로 저장 (데이터를 HTML 안에 내장하여 다운로드) ──
+function saveAsFile(){
+  const state={
+    title: document.getElementById('titleInp').value,
+    dates, eduList, classes, names, nameColors, rate, showMoney,
+    data: Object.fromEntries(dates.map(d=>[d,data[d]]))
+  };
+  const stateJson=JSON.stringify(state);
+
+  // outerHTML에서 savedData JSON 태그만 교체
+  const html=document.documentElement.outerHTML;
+  const newHtml='<!DOCTYPE html>\n'+html.replace(
+    /(<script type="application\/json" id="savedData">)[\s\S]*?(<\/script>)/,
+    '$1'+stateJson.replace(/\\/g,'\\\\')+'$2'
+  );
+
+  const blob=new Blob([newHtml],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const titleVal=document.getElementById('titleInp').value.replace(/[/:*?"<>|\\]/g,'_')||'운영시간표';
+  a.href=url; a.download=titleVal+'.html';
+  a.click();
+  URL.revokeObjectURL(url);
+
+  // 저장 상태 업데이트
+  markSaved();
+}
+
+function markSaved(){
+  const now=new Date();
+  const t=`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+  const bar=document.getElementById('saveBar');
+  const status=document.getElementById('saveStatus');
+  const lastTime=document.getElementById('lastSaveTime');
+  if(bar)bar.style.background='#e8f5e9';
+  if(status){status.textContent='✅ 저장됨';status.style.color='#1b5e20';}
+  if(lastTime)lastTime.textContent=`마지막 저장: ${t}`;
+  showIndicator('💾 저장 완료! 다운로드된 파일을 전달하세요','#1565c0');
+}
+
+function markUnsaved(){
+  const bar=document.getElementById('saveBar');
+  const status=document.getElementById('saveStatus');
+  if(bar)bar.style.background='#fff8e1';
+  if(status){status.textContent='📝 저장하지 않은 변경사항이 있습니다';status.style.color='#e65100';}
+}
+
+
+// 이벤트
+document.getElementById('addDateBtn').addEventListener('click',()=>{
+  const iso=document.getElementById('addDateInp').value;
+  if(!iso){alert('날짜를 선택해주세요.');return;}
+  if(isWeekend(iso)){alert('주말은 추가할 수 없습니다.');return;}
+  if(isHoliday(iso)){alert('공휴일은 추가할 수 없습니다.');return;}
+  if(dates.includes(iso)){alert('이미 추가된 날짜입니다.');return;}
+  dates.push(iso); dates.sort();
+  data[iso]=Array.from({length:eduList.length},()=>classes.map(()=>''));
+  buildTable();
+});
+document.getElementById('delDateBtn').addEventListener('click',()=>{
+  const iso=document.getElementById('delDateInp').value;
+  if(!iso){alert('삭제할 날짜를 선택해주세요.');return;}
+  if(!dates.includes(iso)){alert('목록에 없는 날짜입니다.');return;}
+  deleteDate(iso); document.getElementById('delDateInp').value='';
+});
+document.getElementById('addEduBtn').addEventListener('click',()=>{
+  const name=document.getElementById('addEduInp').value.trim();
+  if(!name){alert('교시 이름을 입력해주세요.');return;}
+  if(eduList.includes(name)){alert('이미 있는 교시입니다.');return;}
+  eduList.push(name); dates.forEach(d=>{if(data[d])data[d].push(classes.map(()=>''));});
+  document.getElementById('addEduInp').value=''; buildTable();
+});
+document.getElementById('addColBtn').addEventListener('click',()=>{
+  const name=document.getElementById('addColInp').value.trim();
+  if(!name){alert('반 이름을 입력해주세요.');return;}
+  if(classes.includes(name)){alert('이미 있는 반 이름입니다.');return;}
+  classes.push(name);
+  dates.forEach(d=>{for(let e=0;e<eduList.length;e++){if(data[d]&&data[d][e])data[d][e].push('');}});
+  document.getElementById('addColInp').value=''; buildTable();
+});
+document.getElementById('addNameBtn').addEventListener('click',()=>{
+  names.push(`이름${names.length+1}`); buildSide(); recalcAll();
+});
+document.getElementById('rateToggle').addEventListener('click',()=>{
+  if(!confirm('시간당 단가와 금액 열을 숨기시겠습니까?'))return;
+  showMoney=false; document.getElementById('rateRow').style.display='none'; buildSide(); recalcAll();
+});
+document.getElementById('rateInp').addEventListener('input',function(){rate=parseInt(this.value)||0;recalcAll();});
+document.getElementById('saveBtn').addEventListener('click',saveAsFile);
+document.getElementById('quickSaveBtn').addEventListener('click',saveAsFile);
+document.getElementById('pdfBtn').addEventListener('click',()=>window.print());
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('모든 데이터를 초기화하시겠습니까?'))return; location.reload();
+});
+
+// ── 저장된 데이터 불러오기 ──
+(function loadSaved(){
+  try{
+    const tag=document.getElementById('savedData');
+    const s=JSON.parse(tag.textContent||'null');
+    if(!s)return;
+    if(s.title)document.getElementById('titleInp').value=s.title;
+    if(s.dates)dates=s.dates;
+    if(s.eduList)eduList=s.eduList;
+    if(s.classes)classes=s.classes;
+    if(s.names)names=s.names;
+    if(s.rate!==undefined){rate=s.rate;document.getElementById('rateInp').value=rate;}
+    if(s.showMoney!==undefined)showMoney=s.showMoney;
+    if(s.nameColors)nameColors=s.nameColors;
+    if(!showMoney)document.getElementById('rateRow').style.display='none';
+    if(s.data){
+      dates.forEach(d=>{data[d]=s.data[d]||Array.from({length:eduList.length},()=>classes.map(()=>''));});
+    }
+    showIndicator('📂 저장된 데이터를 불러왔습니다');
+    setTimeout(markSaved,100);
+  }catch(e){}
+})();
+
+
+// ── 엑셀 저장 ──
+function saveAsExcel(){
+  const title=document.getElementById('titleInp').value||'운영시간표';
+  const wb=XLSX.utils.book_new();
+
+  // 이름별 시수/금액 사전 계산
+  const nameStats={};
+  names.forEach(name=>{
+    let cnt=0;
+    if(name.trim()){
+      dates.forEach(d=>{
+        for(let e=0;e<eduList.length;e++){
+          for(let c=0;c<classes.length;c++){
+            if(getValue(d,e,c).trim()===name.trim())cnt++;
+          }
+        }
+      });
+    }
+    nameStats[name]={cnt,money:cnt*rate};
+  });
+
+  // ── 시트1: 운영시간표 + 오른쪽에 이름별 시수/금액 ──
+  const ws1Data=[];
+  ws1Data.push([title]);
+  const headerRow=['날짜','교시',...classes,'','이름','총시수'];
+  if(showMoney)headerRow.push('금액(원)');
+  ws1Data.push(headerRow);
+
+  // 데이터 행 생성
+  dates.forEach((date,di)=>{
+    eduList.forEach((edu,ei)=>{
+      const row=[];
+      row.push(ei===0?fmtDate(date):'');
+      row.push(edu);
+      for(let ci=0;ci<classes.length;ci++) row.push(getValue(date,ei,ci));
+      // 오른쪽: 이름별 시수 (첫 교시+첫 날짜 기준으로 이름 목록 표시)
+      const ni=di*eduList.length+ei;
+      row.push(''); // 구분 빈칸
+      if(ni<names.length){
+        row.push(names[ni]);
+        row.push(nameStats[names[ni]].cnt);
+        if(showMoney) row.push(nameStats[names[ni]].money);
+      }
+      ws1Data.push(row);
+    });
+  });
+
+  // 이름 수가 날짜*교시 보다 많으면 추가 행
+  const mainRows=dates.length*eduList.length;
+  for(let ni=mainRows;ni<names.length;ni++){
+    const row=Array(classes.length+2).fill('');
+    row.push('');
+    row.push(names[ni]);
+    row.push(nameStats[names[ni]].cnt);
+    if(showMoney) row.push(nameStats[names[ni]].money);
+    ws1Data.push(row);
+  }
+
+  // 반별 합계 행
+  const sumRow=['합계',''];
+  classes.forEach((cls,ci)=>{
+    let tot=0;
+    dates.forEach(d=>{for(let e=0;e<eduList.length;e++){if(getValue(d,e,ci).trim())tot++;}});
+    sumRow.push(tot);
+  });
+  // 이름 집계 합계
+  const totalC=names.reduce((s,n)=>s+nameStats[n].cnt,0);
+  const totalM=names.reduce((s,n)=>s+nameStats[n].money,0);
+  sumRow.push('','합계',totalC);
+  if(showMoney)sumRow.push(totalM);
+  ws1Data.push(sumRow);
+
+  if(showMoney){
+    const rateRow=Array(classes.length+3).fill('');
+    rateRow.push(`시간당 ${rate.toLocaleString()}원`);
+    ws1Data.push(rateRow);
+  }
+
+  const ws1=XLSX.utils.aoa_to_sheet(ws1Data);
+  ws1['!cols']=[{wch:18},{wch:10},...classes.map(()=>({wch:14})),{wch:4},{wch:14},{wch:8},...(showMoney?[{wch:14}]:[])];
+  ws1['!merges']=[{s:{r:0,c:0},e:{r:0,c:classes.length+(showMoney?4:3)}}];
+
+  // 날짜 셀 병합
+  let rowIdx=2;
+  dates.forEach(()=>{
+    if(eduList.length>1) ws1['!merges'].push({s:{r:rowIdx,c:0},e:{r:rowIdx+eduList.length-1,c:0}});
+    rowIdx+=eduList.length;
+  });
+
+  XLSX.utils.book_append_sheet(wb,ws1,'운영시간표');
+
+  // ── 시트2: 이름별 시수 집계 ──
+  const ws2Data=[];
+  ws2Data.push(['이름별 시수 집계']);
+  const h2=['이름','총시수'];
+  if(showMoney)h2.push('금액(원)');
+  ws2Data.push(h2);
+  names.forEach(name=>{
+    const {cnt,money}=nameStats[name];
+    const row=[name,cnt];
+    if(showMoney)row.push(money);
+    ws2Data.push(row);
+  });
+  const tr2=['합계',totalC];
+  if(showMoney)tr2.push(totalM);
+  ws2Data.push(tr2);
+  if(showMoney){ws2Data.push([]);ws2Data.push([`시간당 단가: ${rate.toLocaleString()}원`]);}
+  const ws2=XLSX.utils.aoa_to_sheet(ws2Data);
+  ws2['!cols']=[{wch:14},{wch:8},...(showMoney?[{wch:14}]:[])];
+  ws2['!merges']=[{s:{r:0,c:0},e:{r:0,c:showMoney?2:1}}];
+  XLSX.utils.book_append_sheet(wb,ws2,'시수집계');
+
+  XLSX.writeFile(wb,title.replace(/[/:*?"<>|\\]/g,'_')+'.xlsx');
+  showIndicator('📊 엑셀 저장 완료!','#1d6f42');
+}
+
+document.getElementById('xlsxBtn').addEventListener('click',saveAsExcel);
+
+
+
+// ── 엑셀 불러오기 ──
+function importFromExcel(file){
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const wb=XLSX.read(e.target.result,{type:'array'});
+      const wsName=wb.SheetNames[0];
+      const ws=wb.Sheets[wsName];
+      const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+
+      if(rows.length<2){alert('데이터가 부족합니다. 최소 헤더 행과 데이터 행이 필요합니다.');return;}
+
+      // 헤더 행 찾기: "날짜"와 "교시"가 있는 행
+      let headerRowIdx=-1;
+      for(let i=0;i<Math.min(rows.length,5);i++){
+        const r=rows[i].map(c=>String(c).trim());
+        if(r.includes('날짜')&&r.includes('교시')){headerRowIdx=i;break;}
+      }
+      if(headerRowIdx===-1){alert('헤더 행을 찾지 못했습니다.\n"날짜"와 "교시" 열이 있어야 합니다.');return;}
+
+      const headerRow=rows[headerRowIdx].map(c=>String(c).trim());
+      const dateColIdx=headerRow.indexOf('날짜');
+      const eduColIdx=headerRow.indexOf('교시');
+
+      // 반 목록: 날짜·교시 이후 열
+      const newClasses=[];
+      for(let c=0;c<headerRow.length;c++){
+        if(c!==dateColIdx&&c!==eduColIdx&&headerRow[c]&&headerRow[c]!=='합계'&&headerRow[c]!=='비고'){
+          newClasses.push(headerRow[c]);
+        }
+      }
+      if(newClasses.length===0){alert('반(열)을 찾지 못했습니다.');return;}
+
+      // 데이터 파싱
+      const newDates=[];
+      const newEduSet=[];
+      const rawRows=[];
+
+      let lastDate='';
+      for(let i=headerRowIdx+1;i<rows.length;i++){
+        const row=rows[i];
+        const dateVal=String(row[dateColIdx]||'').trim();
+        const eduVal=String(row[eduColIdx]||'').trim();
+
+        // 합계 행 또는 빈 행 스킵
+        if(!eduVal||eduVal==='합계')continue;
+
+        // 날짜: 병합 셀은 빈칸으로 오므로 마지막 날짜 유지
+        if(dateVal) lastDate=dateVal;
+        if(!lastDate)continue;
+
+        // 날짜 파싱: "7월 27일(월)" 또는 "2026-07-27" 또는 엑셀 시리얼 형식
+        let isoDate='';
+        // 숫자(엑셀 시리얼)
+        if(/^\d+$/.test(lastDate)){
+          const d=XLSX.SSF.parse_date_code(parseInt(lastDate));
+          isoDate=`${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+        } else {
+          // "N월 N일(...)" 형식
+          const m1=lastDate.match(/(\d+)월\s*(\d+)일/);
+          if(m1){
+            isoDate=`2026-${String(m1[1]).padStart(2,'0')}-${String(m1[2]).padStart(2,'0')}`;
+          } else {
+            // "2026-07-27" 형식
+            const m2=lastDate.match(/(\d{4})-(\d{2})-(\d{2})/);
+            if(m2) isoDate=lastDate.slice(0,10);
+          }
+        }
+        if(!isoDate)continue;
+
+        if(!newDates.includes(isoDate))newDates.push(isoDate);
+        if(!newEduSet.includes(eduVal))newEduSet.push(eduVal);
+
+        const cellValues=newClasses.map((_,ci)=>{
+          const colIdx=headerRow.indexOf(newClasses[ci]);
+          return String(row[colIdx]||'').trim();
+        });
+        rawRows.push({isoDate,eduVal,cellValues});
+      }
+
+      if(newDates.length===0){alert('날짜 데이터를 읽지 못했습니다.');return;}
+
+      const preview=`날짜: ${newDates.length}일\n교시: ${newEduSet.join(', ')}\n반: ${newClasses.join(', ')}\n\n이 데이터로 불러오시겠습니까?\n현재 데이터는 사라집니다.`;
+      if(!confirm(preview))return;
+
+      // 기존 데이터 교체
+      dates=newDates.slice().sort();
+      eduList=newEduSet;
+      classes=newClasses;
+
+      Object.keys(data).forEach(k=>delete data[k]);
+      dates.forEach(d=>{
+        data[d]=Array.from({length:eduList.length},()=>classes.map(()=>''));
+      });
+
+      rawRows.forEach(({isoDate,eduVal,cellValues})=>{
+        const ei=eduList.indexOf(eduVal);
+        if(ei===-1||!data[isoDate])return;
+        cellValues.forEach((v,ci)=>{data[isoDate][ei][ci]=v;});
+      });
+
+      // 이름 목록 자동 추출 (입력된 값 중 고유 이름)
+      const nameSet=new Set();
+      dates.forEach(d=>{
+        for(let e=0;e<eduList.length;e++){
+          for(let c=0;c<classes.length;c++){
+            const v=getValue(d,e,c);
+            if(v)nameSet.add(v);
+          }
+        }
+      });
+      if(nameSet.size>0){
+        // 기존 이름 목록과 합치기
+        nameSet.forEach(n=>{if(!names.includes(n)){names.push(n);}});
+      }
+
+      clearSelected();
+      buildSide();
+      buildTable();
+      showIndicator(`📥 엑셀 불러오기 완료! (${newDates.length}일, ${newEduSet.length}교시, ${newClasses.length}반)`,'#1d6f42');
+    }catch(err){
+      alert('엑셀 파일을 읽는 중 오류가 발생했습니다.\n'+err.message);
+      console.error(err);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+document.getElementById('xlsxImportInput').addEventListener('change',function(){
+  const file=this.files[0];
+  if(!file)return;
+  importFromExcel(file);
+  this.value='';
+});
+
+// ── 백업 / 복원 ──
+function backupData(){
+  const state={
+    title: document.getElementById('titleInp').value,
+    dates, eduList, classes, names, nameColors, rate, showMoney,
+    data: Object.fromEntries(dates.map(d=>[d,data[d]])),
+    backupDate: new Date().toLocaleString('ko-KR'),
+    version: '1.0'
+  };
+  const json=JSON.stringify(state,null,2);
+  const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const title=document.getElementById('titleInp').value.replace(/[/:*?"<>|\\]/g,'_')||'운영시간표';
+  const dateStr=new Date().toISOString().slice(0,10);
+  a.href=url; a.download=`${title}_백업_${dateStr}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showIndicator('📦 백업 파일 저장 완료!','#4e342e');
+}
+
+function restoreFromJson(jsonText){
+  try{
+    const s=JSON.parse(jsonText);
+    if(!s.dates||!s.eduList||!s.classes){alert('올바른 백업 파일이 아닙니다.');return;}
+    if(!confirm(`백업 날짜: ${s.backupDate||'알 수 없음'}\n\n이 백업으로 복원하시겠습니까?\n현재 데이터는 사라집니다.`))return;
+
+    // 데이터 초기화 후 복원
+    if(s.title)document.getElementById('titleInp').value=s.title;
+    dates=s.dates;
+    eduList=s.eduList;
+    classes=s.classes;
+    names=s.names;
+    if(s.nameColors)nameColors=s.nameColors;
+    rate=s.rate||40000;
+    showMoney=s.showMoney!==undefined?s.showMoney:true;
+
+    document.getElementById('rateInp').value=rate;
+    if(!showMoney)document.getElementById('rateRow').style.display='none';
+    else document.getElementById('rateRow').style.display='';
+
+    // data 복원
+    Object.keys(data).forEach(k=>delete data[k]);
+    dates.forEach(d=>{
+      data[d]=s.data&&s.data[d]
+        ?s.data[d]
+        :Array.from({length:eduList.length},()=>classes.map(()=>''));
+    });
+
+    clearSelected();
+    buildSide();
+    buildTable();
+    showIndicator('📂 백업 복원 완료!','#4e342e');
+  }catch(e){
+    alert('백업 파일을 읽는 중 오류가 발생했습니다.\n'+e.message);
+  }
+}
+
+document.getElementById('backupBtn').addEventListener('click',backupData);
+document.getElementById('restoreInput').addEventListener('change',function(){
+  const file=this.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>restoreFromJson(e.target.result);
+  reader.readAsText(file,'utf-8');
+  this.value=''; // 같은 파일 재선택 가능하도록 초기화
+});
+
+buildSide();
+buildTable();
+</script>
+
+
+</body></html>
